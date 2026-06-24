@@ -5,6 +5,7 @@ import com.prowings.enrollmentservice.model.Enrollment;
 import com.prowings.enrollmentservice.service.EnrollmentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,9 @@ import java.util.List;
 public class EnrollmentController {
 
     private final EnrollmentService enrollmentService;
+
+    @Value("${server.port}")
+    String serverport;
 
     // POST /api/enrollments
     @PostMapping
@@ -92,5 +96,11 @@ public class EnrollmentController {
     public ResponseEntity<String> delete(@PathVariable Long id) {
         enrollmentService.deleteEnrollment(id);
         return ResponseEntity.ok("Enrollment deleted successfully");
+    }
+
+    @GetMapping("/test")
+    public String enrollStudent() {
+
+        return "Response from Enrollment Service : " + serverport;
     }
 }
