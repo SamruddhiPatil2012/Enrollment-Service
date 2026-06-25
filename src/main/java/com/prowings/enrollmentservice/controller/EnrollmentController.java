@@ -103,4 +103,8 @@ public class EnrollmentController {
 
         return "Response from Enrollment Service : " + serverport;
     }
+    @GetMapping("/status")
+    public String getenrollStatus() {
+        return "Enrollment processed successfully";
+    }
 }
